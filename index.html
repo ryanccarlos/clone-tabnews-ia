@@ -3,34 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vitrine de roupas</title>
+  <meta name="description" content="Uma história de aventura contada ao redor da fogueira.">
+  <title>Crônicas da Fogueira</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Vitrine de roupas</h1>
-  <p class="subtitulo">Algumas peças para você conhecer</p>
+  <main class="pagina">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero__conteudo">
+        <p class="eyebrow">Crônicas da Fronteira</p>
+        <h1 id="titulo">Histórias ao redor da fogueira</h1>
+      </div>
+      <img
+        class="hero__imagem"
+        src="./assets/images/historias-fogueira.png"
+        alt="Quatro aventureiros conversando ao redor de uma fogueira durante a noite"
+      >
+    </section>
 
-  <main class="vitrine">
-    <div class="card">
-      <div class="foto camisa">👕</div>
-      <h2>Camiseta básica</h2>
-      <p>R$ 49,90</p>
-      <button>Comprar</button>
-    </div>
+    <section class="capitulo" id="capitulo" aria-labelledby="capitulo-titulo">
+      <div class="capitulo__cabecalho">
+        <p class="eyebrow">Capítulo I · Memórias à meia-luz</p>
+        <h2 id="capitulo-titulo">O fogo ilumina o que foi esquecido</h2>
+        <p>
+          Quatro caminhos, uma religião e os segredos que só a noite tem
+          coragem de revelar.
+        </p>
+      </div>
 
-    <div class="card">
-      <div class="foto calca">👖</div>
-      <h2>Calça jeans</h2>
-      <p>R$ 119,90</p>
-      <button>Comprar</button>
-    </div>
+      <div class="dialogos">
+        <article class="dialogo">
+          <div class="dialogo__icone" aria-hidden="true">☼</div>
+          <div>
+            <h3>Fi de Vicente · monge</h3>
+            <p>“Já cantei para multidões. Hoje, prefiro ouvir o silêncio... ele costuma saber onde a paz se esconde.”</p>
+          </div>
+        </article>
 
-    <div class="card">
-      <div class="foto vestido">👗</div>
-      <h2>Vestido casual</h2>
-      <p>R$ 89,90</p>
-      <button>Comprar</button>
-    </div>
+        <article class="dialogo">
+          <div class="dialogo__icone" aria-hidden="true">⚔</div>
+          <div>
+            <h3>Dante · ladino meio-vampírico</h3>
+            <p>“Minha religião me ensinou que ninguém se perde para sempre. Só preciso encontrar meus companheiros antes do próximo amanhecer.”</p>
+          </div>
+        </article>
+
+        <article class="dialogo">
+          <div class="dialogo__icone" aria-hidden="true">☾</div>
+          <div>
+            <h3>Kisnno · clériga élfica</h3>
+            <p>“Eu não me lembro de quem fui. Talvez os deuses tenham me trazido até vocês para que eu descubra.”</p>
+          </div>
+        </article>
+
+        <article class="dialogo">
+          <div class="dialogo__icone" aria-hidden="true">✧</div>
+          <div>
+            <h3>Patricinha · bárbara</h3>
+            <p>“Se a gente não sabe para onde vai, é só escolher uma direção bem bonita! Fi, você acha que o norte combina comigo?”</p>
+          </div>
+        </article>
+      </div>
+
+      <button class="botao botao--historia" type="button" id="proximo-capitulo">
+        Acender a próxima lembrança <span aria-hidden="true">✦</span>
+      </button>
+      <p class="mensagem" id="mensagem" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <span aria-hidden="true">✦</span> Toda grande aventura começa com uma história.
+    </footer>
   </main>
 
   <script src="script.js"></script>
