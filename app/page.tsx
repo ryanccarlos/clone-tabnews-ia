@@ -1,96 +1,85 @@
-"use client";
+import { Suspense } from "react";
+import Confetti from "./confetti";
 
-import Image from "next/image";
-import { useState } from "react";
+export const revalidate = 3600;
 
-const dialogos = [
-  {
-    icone: "☼",
-    nome: "Fi de Vicente · monge",
-    fala: "Já cantei para multidões. Hoje, prefiro ouvir o silêncio... ele costuma saber onde a paz se esconde.",
-  },
-  {
-    icone: "⚔",
-    nome: "Dante · ladino meio-vampírico",
-    fala: "Minha religião me ensinou que ninguém se perde para sempre. Só preciso encontrar meus companheiros antes do próximo amanhecer.",
-  },
-  {
-    icone: "☾",
-    nome: "Kisnno · clériga élfica",
-    fala: "Eu não me lembro de quem fui. Talvez os deuses tenham me trazido até vocês para que eu descubra.",
-  },
-  {
-    icone: "✧",
-    nome: "Patricinha · bárbara",
-    fala: "Se a gente não sabe para onde vai, é só escolher uma direção bem bonita! Fi, você acha que o norte combina comigo?",
-  },
-];
+async function getPublishedContentsCount(): Promise<number | null> {
+  try {
+    const response = await fetch(
+      "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1&page=1",
+      {
+        cache: "force-cache",
+        headers: { Accept: "application/json" },
+        next: { revalidate: 3600 },
+        signal: AbortSignal.timeout(5000),
+      },
+    );
 
-export default function Home() {
-  const [mensagem, setMensagem] = useState("");
+    if (!response.ok) {
+      return null;
+    }
+
+    const total = response.headers.get("x-pagination-total-rows");
+    if (!total) {
+      return null;
+    }
+
+    const count = Number.parseInt(total, 10);
+    return Number.isFinite(count) ? count : null;
+  } catch {
+    return null;
+  }
+}
+
+async function PublishedContentsCount() {
+  const count = await getPublishedContentsCount();
+
+  if (count === null) {
+    return <span>Não foi possível carregar o total de conteúdos agora.</span>;
+  }
 
   return (
-    <main className="pagina">
-      <section className="hero" aria-labelledby="titulo">
-        <div className="hero__conteudo">
-          <p className="eyebrow">Crônicas da Fronteira</p>
-          <h1 id="titulo">Histórias ao redor da fogueira</h1>
-        </div>
-        <Image
-          className="hero__imagem"
-          src="/assets/images/historias-fogueira.png"
-          alt="Quatro aventureiros conversando ao redor de uma fogueira durante a noite"
-          width={1536}
-          height={1024}
-          priority
-        />
-      </section>
+    <>
+      <strong>{count.toLocaleString("pt-BR")}</strong>
+      <span>conteúdos publicados no TabNews</span>
+    </>
+  );
+}
 
-      <section className="capitulo" id="capitulo" aria-labelledby="capitulo-titulo">
-        <div className="capitulo__cabecalho">
-          <p className="eyebrow">Capítulo I · Memórias à meia-luz</p>
-          <h2 id="capitulo-titulo">O fogo ilumina o que foi esquecido</h2>
-          <p>
-            Quatro caminhos, uma religião e os segredos que só a noite tem
-            coragem de revelar.
-          </p>
-        </div>
+export default function Home() {
+  return (
+    <main className="construction">
+      <Confetti />
 
-        <div className="dialogos">
-          {dialogos.map((dialogo) => (
-            <article className="dialogo" key={dialogo.nome}>
-              <div className="dialogo__icone" aria-hidden="true">
-                {dialogo.icone}
-              </div>
-              <div>
-                <h3>{dialogo.nome}</h3>
-                <p>“{dialogo.fala}”</p>
-              </div>
-            </article>
-          ))}
+      <section className="construction__card" aria-labelledby="title">
+        <p className="construction__eyebrow">Em Construção</p>
+        <h1 id="title">
+          Estamos neste exato momento reconstruindo o TabNews, um lugar na
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto.
+        </h1>
+
+        <div className="construction__count" aria-live="polite">
+          <Suspense
+            fallback={
+              <span className="construction__count-loading">
+                Carregando o total de conteúdos...
+              </span>
+            }
+          >
+            <PublishedContentsCount />
+          </Suspense>
         </div>
 
-        <button
-          className="botao botao--historia"
-          type="button"
-          onClick={() =>
-            setMensagem(
-              "Ao amanhecer, a torre surgiu entre a neblina. A aventura continua...",
-            )
-          }
-          disabled={Boolean(mensagem)}
+        <a
+          className="construction__link"
+          href="https://www.tabnews.com.br/"
+          target="_blank"
+          rel="noreferrer"
         >
-          {mensagem ? "A aventura começou ✦" : "Acender a próxima lembrança ✦"}
-        </button>
-        <p className="mensagem" role="status" aria-live="polite">
-          {mensagem}
-        </p>
+          Visitar o TabNews oficial
+        </a>
       </section>
-
-      <footer>
-        <span aria-hidden="true">✦</span> Toda grande aventura começa com uma
-        história.
-      </footer>
     </main>
   );
 }
