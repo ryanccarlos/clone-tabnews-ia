@@ -95,7 +95,10 @@ h1 {
   font-weight: 600;
   padding: 12px 18px;
   text-decoration: none;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .construction__link:hover {

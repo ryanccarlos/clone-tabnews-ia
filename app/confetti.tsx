@@ -5,11 +5,14 @@ import ReactConfetti from "react-confetti";
 
 export default function Confetti() {
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [active, setActive] = useState(true);
+  const [active, setActive] = useState(
+    () =>
+      typeof window === "undefined" ||
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setActive(false);
       return;
     }
 
