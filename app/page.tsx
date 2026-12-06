@@ -52,7 +52,7 @@ export default function Home() {
       <Confetti />
 
       <section className="construction__card" aria-labelledby="title">
-        <p className="construction__eyebrow">Em Manutenção</p>
+        <p className="construction__eyebrow">Em Construção</p>
         <h1 id="title">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
