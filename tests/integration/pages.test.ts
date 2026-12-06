@@ -8,7 +8,9 @@ describe("GET /", () => {
     const body = await response.text();
 
     expect(response.status).toBe(200);
-    expect(body).toContain("Em Construção");
+    // Exige "Em Construção" como texto de um elemento, para não aceitar o
+    // <title> "TabNews — Em Construção", que também aparece no HTML.
+    expect(body).toMatch(/>\s*Em Construção\s*</);
   });
 });
 
