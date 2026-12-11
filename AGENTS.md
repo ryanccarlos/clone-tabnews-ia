@@ -32,4 +32,7 @@ Prioridades previstas:
   Next.js.
 - Não adicionar arquivos gerados como `node_modules/` ou `.next/` ao Git.
 - Validar alterações com os comandos disponíveis no projeto.
+- Toda rota (página ou API) precisa de um teste E2E em `tests/`, que faça
+  requisições ao servidor de verdade e use o banco de dados de verdade, sem
+  mocks. Antes de rodar `npm test`, subir o banco com `npm run services:up`.
 - O README deve continuar descrevendo a finalidade atual do projeto.
