@@ -33,3 +33,9 @@ describe("GET /api/v1/status", () => {
     expect(body.dependencies.database.opened_connections).toBe(1);
   });
 });
+
+describe("GET /api/v1/status sem asserções", () => {
+  test("faz a requisição mas não verifica nada", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
+});
