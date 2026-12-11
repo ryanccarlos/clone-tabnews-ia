@@ -1,6 +1,7 @@
 import { spawn, type ChildProcess } from "node:child_process";
 import { createServer } from "node:net";
 import type { TestProject } from "vitest/node";
+import database from "../infra/database";
 
 declare module "vitest" {
   export interface ProvidedContext {
@@ -9,6 +10,29 @@ declare module "vitest" {
 }
 
 const STARTUP_TIMEOUT_MS = 30_000;
+
+// O `next start` roda em modo produção e não lê o .env.development. Carregar
+// aqui faz o servidor (processo filho) e os testes herdarem as credenciais.
+process.loadEnvFile(".env.development");
+
+async function waitForDatabase() {
+  const deadline = Date.now() + STARTUP_TIMEOUT_MS;
+
+  while (true) {
+    try {
+      await database.query("SELECT 1;");
+      return;
+    } catch (error) {
+      if (Date.now() > deadline) {
+        throw new Error(
+          "O banco não respondeu a tempo. Ele foi iniciado com `npm run services:up`?",
+          { cause: error },
+        );
+      }
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+  }
+}
 
 function getFreePort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -67,6 +91,8 @@ function killGroup(server: ChildProcess, signal: NodeJS.Signals) {
 }
 
 export default async function setup(project: TestProject) {
+  await waitForDatabase();
+
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
 
